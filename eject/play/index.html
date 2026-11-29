@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EJECT on Google Play</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F3F1ED;color:#221E1C;font:16px/1.5 system-ui,sans-serif;text-align:center}
+a{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#DE800A;color:#fff;text-decoration:none;font-weight:600}
+img{width:72px;height:72px;border-radius:18px}
+</style>
+<script>
+(function(){
+  var c=(new URLSearchParams(location.search).get('c')||'web').replace(/[^a-z0-9_]/gi,'').slice(0,20);
+  var r=encodeURIComponent('utm_source=meta&utm_medium=paid&utm_campaign=eject_'+c);
+  var u='https://play.google.com/store/apps/details?id=com.gatinhoreguila.eject&referrer='+r;
+  document.addEventListener('DOMContentLoaded',function(){document.getElementById('go').href=u;});
+  location.replace(u);
+})();
+</script>
+</head>
+<body>
+<div><img src="../icon.png" alt=""><p>EJECT</p><a id="go" href="https://play.google.com/store/apps/details?id=com.gatinhoreguila.eject">Google Play</a></div>
+</body>
+</html>
