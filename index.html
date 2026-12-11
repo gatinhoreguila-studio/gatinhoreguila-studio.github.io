@@ -52,7 +52,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;heigh
 .lang button[aria-pressed=true]{color:var(--fg);border-color:var(--amb)}
 .tbtn{padding:6px 9px;border:1px solid var(--line);line-height:1}
 .tbtn:hover{color:var(--fg);border-color:var(--amb)}
-.hero{padding:120px 0 100px}
+.hero{padding:96px 0 100px}
+.acat{font:400 14px/1.15 "IBM Plex Mono",monospace;color:var(--amb);margin-bottom:26px}
 h1{font:400 84px/1.08 var(--pix);letter-spacing:.02em;margin:18px 0 0;color:#F2EEE3}
 h1 i{font-style:normal;color:var(--amb);animation:blink 1.1s steps(1) infinite}
 .ch{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
@@ -142,6 +143,9 @@ main,footer{position:relative;z-index:2}
 
 <main class="wrap">
 <section class="hero" id="hero">
+  <pre class="acat" aria-hidden="true"> /\_/\
+( <span class="ey">o.o</span> )
+ &gt; ^ &lt;</pre>
   <div class="p"><b>~</b> whoami</div>
   <h1 class="scatter">Gatinho<br>Reguila<i>_</i></h1>
 </section>
@@ -299,5 +303,6 @@ document.querySelector('.secret .night').addEventListener('click',()=>{opened=tr
 
 try{const s=localStorage.getItem('grgs.lang');if(s==='ko'||s==='pt')setLang(s)}catch(e){}
 </script>
+<script>(()=>{const e=document.querySelector(".acat .ey");if(!e||matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(()=>{e.textContent="-.-";setTimeout(()=>e.textContent="o.o",160)},4200)})()</script>
 </body>
 </html>
