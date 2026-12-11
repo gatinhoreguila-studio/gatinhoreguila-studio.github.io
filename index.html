@@ -87,9 +87,9 @@ html[data-lang=ko] .name{font:400 36px/1.2 "Nanum Gothic Coding",monospace;lette
 .proj.secret:hover .night .lamp{animation-duration:1.2s}.proj.secret:hover .night .road{animation-duration:.4s}
 @keyframes pass{to{left:120%}}
 @keyframes lane{to{background-position:-46px 0}}
-.about{display:grid;grid-template-columns:160px 1fr;gap:40px;align-items:center;padding:24px 0 8px}
+.about{display:grid;grid-template-columns:160px 1fr;gap:40px;align-items:start;padding:24px 0 8px}
 #cat{width:126px;height:133px;image-rendering:pixelated}
-.big{font:300 22px/1.6 var(--mono);color:#F2EEE3}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:10px 20px;font-size:15px}.kv dt{color:var(--dim)}.kv dd{color:#F2EEE3}
 html[data-lang=ko] .big{font:400 19px/1.7 "Nanum Gothic Coding",monospace}
 .contact{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
 .contact a{border-bottom:1px solid var(--dim)}
@@ -117,7 +117,7 @@ main,footer{position:relative;z-index:2}
  .hero{padding:72px 0 56px}h1{font-size:54px}
  .proj{grid-template-columns:1fr;gap:22px;padding:32px 0}
  .name{font-size:34px}html[data-lang=ko] .name{font-size:28px}
- .about{grid-template-columns:1fr;gap:20px}#cat{width:90px;height:95px}
+ .about{grid-template-columns:1fr;gap:20px}.kv{grid-template-columns:1fr;gap:0}.kv dd{margin-bottom:12px}#cat{width:90px;height:95px}
  footer .wrap{padding:26px 20px 40px}
  #term{right:8px;left:8px;bottom:8px;width:auto;height:60vh}
 }
@@ -199,7 +199,7 @@ main,footer{position:relative;z-index:2}
   <div class="about">
     <canvas id="cat" width="18" height="19" aria-label="Ggobi"></canvas>
     <div>
-      <p class="big"><span class="en">Named after two cats, Ggobi and Simba.</span><span class="ko">두 고양이, 꼬비와 심바의 이름에서.</span><span class="pt">Com o nome de dois gatos, o Ggobi e o Simba.</span></p>
+      <dl class="kv"><dt>name</dt><dd><span class="en">Junggil Kook</span><span class="ko">국정길</span><span class="pt">Junggil Kook</span></dd><dt>route</dt><dd><span class="en">Gumi → Seoul at 20 → Porto at 40</span><span class="ko">구미 → 스물에 서울 → 마흔에 포르투</span><span class="pt">Gumi → Seul aos 20 → Porto aos 40</span></dd><dt>grew up on</dt><dd><span class="en">comics, drawing, films</span><span class="ko">만화, 그림, 영화</span><span class="pt">banda desenhada, desenho, cinema</span></dd><dt>wanted to be</dt><dd><span class="en">a cartoonist</span><span class="ko">만화가</span><span class="pt">cartoonista</span></dd><dt>was</dt><dd><span class="en">illustrator → game art director, many years</span><span class="ko">일러스트레이터 → 오래 게임 아트 디렉터</span><span class="pt">ilustrador → diretor de arte de jogos, muitos anos</span></dd><dt>also</dt><dd><span class="en">amateur racing driver</span><span class="ko">아마추어 레이싱 드라이버</span><span class="pt">piloto amador de corridas</span></dd><dt>now</dt><dd><span class="en">photographs. makes things.</span><span class="ko">사진을 찍고, 만든다.</span><span class="pt">fotografa. faz coisas.</span></dd><dt>likes</dt><dd><span class="en">film grain · pixels · cities after midnight · 90s cars · cheap cameras · small, dry jokes</span><span class="ko">필름 결 · 도트 · 자정 넘은 도시 · 90년대 차 · 싸구려 카메라 · 작고 건조한 농담</span><span class="pt">grão de filme · píxeis · cidades depois da meia-noite · carros dos anos 90 · câmaras baratas · piadas secas</span></dd><dt>notices</dt><dd><span class="en">a pixel that's the wrong size</span><span class="ko">도트 한 칸 크기가 다른 것</span><span class="pt">um píxel do tamanho errado</span></dd><dt>studio</dt><dd><span class="en">named after two cats, Ggobi and Simba</span><span class="ko">두 고양이, 꼬비와 심바의 이름에서</span><span class="pt">com o nome de dois gatos, o Ggobi e o Simba</span></dd></dl>
       <div class="contact"><a href="mailto:hello@gatinhoreguila.com">hello@gatinhoreguila.com</a><a href="https://www.instagram.com/jerrykook.does/" rel="noopener">instagram ↗</a></div>
     </div>
   </div>
@@ -273,7 +273,7 @@ document.getElementById('tclose').onclick=closeT;
 const C={
  help:()=>['ls        projects','open <n>  eject · owl-tower','about','mail','insta','lang <x>  en · ko · pt','clear','exit'].join('\n'),
  ls:()=>'eject/\nowl-tower/\n0833/        [locked]\npaparazzi-porto/',
- about:()=>'Ggobi and Simba.',
+ about:()=>'junggil kook. gumi → seoul → porto.\ncomics → illustration → games → racing → photographs.',
  whoami:()=>'a visitor. welcome.',
  mail:()=>{location.href='mailto:hello@gatinhoreguila.com';return 'hello@gatinhoreguila.com'},
  insta:()=>{open('https://www.instagram.com/jerrykook.does/','_blank','noopener');return 'opening instagram ...'},
