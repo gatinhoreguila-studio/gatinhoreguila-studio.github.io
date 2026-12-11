@@ -75,8 +75,11 @@ html[data-lang=ko] .name{font:400 36px/1.2 "Nanum Gothic Coding",monospace;lette
 .proj:hover .imgs img:nth-child(2){transition-delay:.04s}.proj:hover .imgs img:nth-child(3){transition-delay:.08s}
 .imgs.owl img{aspect-ratio:9/14;object-position:50% 30%}
 .redact{display:inline-block;background:var(--fg);height:.95em;vertical-align:-.12em;margin-right:6px;opacity:.85}
-.night{position:relative;width:100%;aspect-ratio:16/7;background:#080B10;overflow:hidden;border:1px solid var(--line);cursor:pointer}
-.night .road{position:absolute;left:0;right:0;bottom:30%;height:1px;background:repeating-linear-gradient(90deg,rgba(232,162,58,.7) 0 18px,transparent 18px 46px);animation:lane 1.1s linear infinite}
+.night{position:relative;width:100%;aspect-ratio:720/310;background:#080B10;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+.night img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(6px) brightness(.5) saturate(.8);transform:scale(1.06);transition:filter .8s ease,transform .8s ease}
+.proj.secret:hover .night img{filter:blur(1.5px) brightness(.75);transform:scale(1.02)}
+.night .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);pointer-events:none}
+.night .road{display:none;position:absolute;left:0;right:0;bottom:30%;height:1px;background:repeating-linear-gradient(90deg,rgba(232,162,58,.7) 0 18px,transparent 18px 46px);animation:lane 1.1s linear infinite}
 .night .road.b{bottom:14%;opacity:.45;animation-duration:.8s}
 .night .lamp{position:absolute;top:-40%;left:-40%;width:34%;height:180%;background:radial-gradient(closest-side,rgba(232,162,58,.45),rgba(232,162,58,0));animation:pass 3.2s linear infinite}
 .night .lamp.l2{animation-delay:1.6s}
@@ -176,7 +179,7 @@ main,footer{position:relative;z-index:2}
         <p class="desc" aria-label="classified"><span class="redact" style="width:8ch"></span><span class="redact" style="width:5ch"></span><span class="redact" style="width:3ch"></span></p>
         <div class="tags"><span>○ <span class="en">IN PROGRESS</span><span class="ko">작업 중</span><span class="pt">EM CURSO</span></span><span>[LOCKED]</span></div>
       </div>
-      <div class="night" aria-hidden="true"><span class="lamp"></span><span class="lamp l2"></span><span class="road"></span><span class="road b"></span><span class="code">0833 · ░░:░░</span></div>
+      <div class="night" aria-hidden="true"><img src="img/0833.jpg" alt="" width="720" height="310" loading="lazy"><span class="scan"></span><span class="lamp"></span><span class="lamp l2"></span><span class="road"></span><span class="road b"></span><span class="code">0833 · ░░:░░</span></div>
     </article>
 
     <article class="proj">
