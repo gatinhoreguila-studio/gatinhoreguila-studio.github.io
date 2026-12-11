@@ -17,19 +17,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen&display=swap">
 <script>try{var l=localStorage.getItem("grgs.lang");if(l==="ko"||l==="pt")document.documentElement.setAttribute("data-lang",l)}catch(e){}</script>
 <style>
 @font-face{font-family:"Galmuri11";src:url(fonts/galmuri11.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Galmuri11B";src:url(fonts/galmuri11-bold.woff2) format("woff2");font-display:swap}
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:.28s ease both vt-out}
 ::view-transition-new(root){animation:.38s ease both vt-in}
 @keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
-:root{--bg:#0D1118;--bg2:#121823;--fg:#E6E2D6;--dim:#8F96A3;--line:#232C3B;--amb:#E8A23A;--mono:"IBM Plex Mono","Galmuri11",ui-monospace,monospace;--pix:"Silkscreen","Galmuri11",monospace}
+:root{--bg:#0D1118;--bg2:#121823;--fg:#E6E2D6;--dim:#A2A9B5;--line:#33405A;--amb:#E8A23A;--mono:"IBM Plex Mono","Galmuri11",ui-monospace,monospace;--pix:"Silkscreen","Galmuri11",monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--fg);word-break:keep-all;-webkit-text-size-adjust:100%;color-scheme:dark}
-body{font:300 15px/1.75 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font:400 15px/1.75 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 html[data-lang=ko] body{font-family:"IBM Plex Mono","Galmuri11",monospace}
 html[data-lang=ko] .ko{font-family:"Galmuri11",monospace;font-weight:400}
 .ko,.pt{display:none}
@@ -65,7 +66,7 @@ section.blk{padding:40px 0}
 .proj:last-child{border-bottom:1px solid var(--line)}
 .idx{color:var(--dim);font-size:12px;letter-spacing:.1em}
 .name{font:400 36px/1.2 var(--pix);letter-spacing:.02em;margin:10px 0 14px;color:#F2EEE3}
-html[data-lang=ko] .name .ko{font:400 33px/1.2 "Galmuri11",monospace;letter-spacing:0}
+html[data-lang=ko] .name .ko{font:400 33px/1.2 "Galmuri11B","Galmuri11",monospace;letter-spacing:0}
 .desc{color:var(--dim);font-size:14px}
 .tags{margin-top:16px;font-size:12px;letter-spacing:.06em;color:var(--dim);display:flex;gap:16px;flex-wrap:wrap}
 .tags .on{color:var(--amb)}
