@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en" data-lang="en">
 <head>
+<style>@view-transition{navigation:auto}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F3F1ED">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D1118">
 <link rel="icon" type="image/png" href="../icon.png">
 <title>Privacy · Gatinho Reguila</title>
 <meta name="description" content="Privacy at Gatinho Reguila: no accounts, no ads, no tracking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen&display=swap">
 <script>try{var l=localStorage.getItem("grgs.lang");if(l==="ko"||l==="pt")document.documentElement.setAttribute("data-lang",l)}catch(e){}</script>
 <style>
 :root{--paper:#F3F1ED;--ink:#221E1C;--soft:#78726C;--line:#DDD8D0;--card:#FFFFFF;--sec:#E7E3DC;--pri:#DE800A;--prifg:#FFFFFF;color-scheme:light}
@@ -68,6 +69,16 @@ main a{color:var(--pri);text-decoration-color:color-mix(in srgb,var(--pri) 40%,t
 .lang{flex:none}.lang button{white-space:nowrap}
 @media (max-width:480px){.crumb .home{font-size:0;gap:0}}
 </style>
+<style>
+:root{--paper:#0D1118;--ink:#E6E2D6;--soft:#A2A9B5;--line:#33405A;--card:#121823;--sec:#121823;--pri:#E8A23A;--prifg:#0D1118;color-scheme:dark}
+body{font-family:"IBM Plex Mono",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",monospace;font-size:15px}
+[lang=ko],[lang=ko] body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+h1,.hero .name,.crumb .home,.crumb .mark{font-family:"Silkscreen",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;font-weight:400!important;letter-spacing:.04em}
+.crumb .home::before{content:none}
+.lang{background:transparent}.lang button[aria-pressed="true"]{background:transparent;color:var(--pri);box-shadow:none}
+a{color:var(--ink)}::selection{background:var(--pri);color:var(--paper)}
+img,svg{opacity:.95}
+</style>
 </head>
 <body>
 <header class="bar"><div class="bar-in"><div class="crumb"><a class="home" href="../">Gatinho Reguila</a><span class="sep" aria-hidden="true">/</span><span class="mark">Privacy</span></div><nav class="lang" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></nav></div></header>
@@ -76,7 +87,7 @@ main a{color:var(--pri);text-decoration-color:color-mix(in srgb,var(--pri) 40%,t
 <p class="tag">What stays on your device stays there.</p>
 <p class="lead">Our apps and games do not require an account, show no ads, and do not track you. Your photos and game progress stay on your device unless an app's own privacy page says otherwise.</p>
 <h2>Per app</h2>
-<ul><li><a href="../eject/privacy/">EJECT</a> — no data collection.</li><li>Gumdang Farm, Owl Tower — in private testing; progress is saved in your browser only.</li></ul>
+<ul><li><a href="../eject/privacy/">EJECT</a>: no data collection.</li><li><a href="../owl-tower/privacy/">Owl Tower</a>: no data collection.</li></ul>
 <h2>Crash reports</h2>
 <p>If you opted in to share diagnostics with Apple or Google, they may send us anonymous crash reports. They contain no personal data.</p>
 <p class="date">Updated 2026-11-12 · Gatinho Reguila, Unipessoal Lda · Porto, Portugal</p>
@@ -85,7 +96,7 @@ main a{color:var(--pri);text-decoration-color:color-mix(in srgb,var(--pri) 40%,t
 <p class="tag">기기 안에 있는 것은 기기 안에 있어요.</p>
 <p class="lead">우리 앱과 게임은 계정이 필요 없고, 광고가 없고, 사용자를 추적하지 않아요. 사진과 게임 기록은 기기 안에만 있어요. 앱마다 다른 점은 그 앱의 개인정보 페이지에 적어 둡니다.</p>
 <h2>앱별</h2>
-<ul><li><a href="../eject/privacy/">EJECT</a> — 수집하는 정보 없음.</li><li>금당 농장, 부엉이 탑 — 비공개 테스트 중. 기록은 브라우저 안에만 저장돼요.</li></ul>
+<ul><li><a href="../eject/privacy/">EJECT</a>: 수집하는 정보 없음.</li><li><a href="../owl-tower/privacy/">부엉 무림탑</a>: 수집하는 정보 없음.</li></ul>
 <h2>오류 보고</h2>
 <p>Apple이나 Google에 진단 정보 공유를 허용했다면, 그쪽에서 익명의 오류 보고를 저희에게 보낼 수 있어요. 개인정보는 들어 있지 않습니다.</p>
 <p class="date">2026-11-12 갱신 · Gatinho Reguila, Unipessoal Lda · 포르투, 포르투갈</p>
@@ -94,7 +105,7 @@ main a{color:var(--pri);text-decoration-color:color-mix(in srgb,var(--pri) 40%,t
 <p class="tag">O que fica no seu aparelho fica lá.</p>
 <p class="lead">As nossas apps e jogos não precisam de conta, não têm anúncios e não rastreiam o utilizador. As fotos e o progresso ficam só no seu aparelho, salvo indicação na página de privacidade da própria app.</p>
 <h2>Por app</h2>
-<ul><li><a href="../eject/privacy/">EJECT</a> — sem recolha de dados.</li><li>Gumdang Farm, Owl Tower — em teste privado; o progresso fica só no seu browser.</li></ul>
+<ul><li><a href="../eject/privacy/">EJECT</a>: sem recolha de dados.</li><li><a href="../owl-tower/privacy/">Owl Tower</a>: sem recolha de dados.</li></ul>
 <h2>Relatórios de erros</h2>
 <p>Se aceitou partilhar diagnósticos com a Apple ou a Google, estas podem enviar-nos relatórios de erros anónimos. Não contêm dados pessoais.</p>
 <p class="date">Atualizado 2026-11-12 · Gatinho Reguila, Unipessoal Lda · Porto, Portugal</p>
