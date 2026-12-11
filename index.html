@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-theme="light">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gatinho Reguila</title>
-<meta name="description" content="Gatinho Reguila — small apps and games from Porto. Small cat, big mischief.">
-<meta name="theme-color" content="#F3F1ED">
+<meta name="description" content="Gatinho Reguila. EJECT, Owl Tower, 0833.">
+<meta name="theme-color" content="#0D1118">
+<meta name="color-scheme" content="dark">
 <meta property="og:title" content="Gatinho Reguila">
-<meta property="og:description" content="Small games and apps from Porto.">
+<meta property="og:description" content="EJECT, Owl Tower, 0833.">
 <meta property="og:image" content="https://gatinhoreguila.com/og.png">
 <meta property="og:url" content="https://gatinhoreguila.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,208 +17,282 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="theme-b.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Nanum+Gothic+Coding&display=swap">
 <script>try{var l=localStorage.getItem("grgs.lang");if(l==="ko"||l==="pt")document.documentElement.setAttribute("data-lang",l)}catch(e){}</script>
+<style>
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.28s ease both vt-out}
+::view-transition-new(root){animation:.38s ease both vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+:root{--bg:#0D1118;--bg2:#121823;--fg:#E6E2D6;--dim:#8F96A3;--line:#232C3B;--amb:#E8A23A;--mono:"IBM Plex Mono","Nanum Gothic Coding",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);word-break:keep-all;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{font:300 15px/1.75 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[data-lang=ko] body{font-family:"Nanum Gothic Coding","IBM Plex Mono",monospace;font-weight:400}
+.ko,.pt{display:none}
+html[data-lang=ko] .en,html[data-lang=pt] .en{display:none}
+html[data-lang=ko] .ko,html[data-lang=pt] .pt{display:revert}
+.l-ko{display:none}html[data-lang=ko] .l-ko{display:grid}html[data-lang=ko] .l-en{display:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--amb);color:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.p{color:var(--dim);font-size:13px;letter-spacing:.02em}.p b{color:var(--amb);font-weight:400}
+header{position:sticky;top:0;z-index:30;background:rgba(13,17,24,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:16px;font-size:12px;letter-spacing:.06em;color:var(--dim)}
+.mark{display:flex;align-items:center;gap:10px;color:var(--fg)}
+.mark img{width:18px;height:18px;image-rendering:pixelated;opacity:.9}
+.right{display:flex;align-items:center;gap:20px}
+#clock{font-variant-numeric:tabular-nums}
+.lang{display:flex;gap:12px}
+.lang button{padding:8px 0;border-bottom:1px solid transparent;line-height:1;letter-spacing:.06em}
+.lang button[aria-pressed=true]{color:var(--fg);border-color:var(--amb)}
+.tbtn{padding:6px 9px;border:1px solid var(--line);line-height:1}
+.tbtn:hover{color:var(--fg);border-color:var(--amb)}
+.hero{padding:120px 0 100px}
+h1{font:300 92px/1 var(--mono);letter-spacing:-.04em;margin:18px 0 0;color:#F2EEE3}
+h1 i{font-style:normal;color:var(--amb);animation:blink 1.1s steps(1) infinite}
+.ch{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.cur{display:inline-block;width:.55em;height:1.05em;background:var(--amb);vertical-align:-.18em;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+section.blk{padding:40px 0}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;padding:40px 0;border-top:1px solid var(--line);align-items:center}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.idx{color:var(--dim);font-size:12px;letter-spacing:.1em}
+.name{font:300 44px/1.1 var(--mono);letter-spacing:-.03em;margin:10px 0 14px;color:#F2EEE3}
+html[data-lang=ko] .name{font:400 36px/1.2 "Nanum Gothic Coding",monospace;letter-spacing:-.02em}
+.desc{color:var(--dim);font-size:14px}
+.tags{margin-top:16px;font-size:12px;letter-spacing:.06em;color:var(--dim);display:flex;gap:16px;flex-wrap:wrap}
+.tags .on{color:var(--amb)}
+.links{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.links a{border:1px solid var(--line);padding:9px 14px;transition:border-color .2s,color .2s}
+.links a:hover{border-color:var(--amb);color:var(--amb)}
+.links a.main{border-color:#3A4558;color:var(--fg)}
+.imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.imgs img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--bg2);filter:saturate(.9);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .imgs img{transform:translateY(-4px)}
+.proj:hover .imgs img:nth-child(2){transition-delay:.04s}.proj:hover .imgs img:nth-child(3){transition-delay:.08s}
+.imgs.owl img{aspect-ratio:9/14;object-position:50% 30%}
+.redact{display:inline-block;background:var(--fg);height:.95em;vertical-align:-.12em;margin-right:6px;opacity:.85}
+.night{position:relative;width:100%;aspect-ratio:16/7;background:#080B10;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+.night .road{position:absolute;left:0;right:0;bottom:30%;height:1px;background:repeating-linear-gradient(90deg,rgba(232,162,58,.7) 0 18px,transparent 18px 46px);animation:lane 1.1s linear infinite}
+.night .road.b{bottom:14%;opacity:.45;animation-duration:.8s}
+.night .lamp{position:absolute;top:-40%;left:-40%;width:34%;height:180%;background:radial-gradient(closest-side,rgba(232,162,58,.45),rgba(232,162,58,0));animation:pass 3.2s linear infinite}
+.night .lamp.l2{animation-delay:1.6s}
+.night .code{position:absolute;left:18px;top:14px;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+.proj.secret:hover .night .lamp{animation-duration:1.2s}.proj.secret:hover .night .road{animation-duration:.4s}
+@keyframes pass{to{left:120%}}
+@keyframes lane{to{background-position:-46px 0}}
+.about{display:grid;grid-template-columns:160px 1fr;gap:40px;align-items:center;padding:24px 0 8px}
+#cat{width:126px;height:133px;image-rendering:pixelated}
+.big{font:300 22px/1.6 var(--mono);color:#F2EEE3}
+html[data-lang=ko] .big{font:400 19px/1.7 "Nanum Gothic Coding",monospace}
+.contact{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+.contact a{border-bottom:1px solid var(--dim)}
+.contact a:hover{color:var(--amb);border-color:var(--amb)}
+footer{border-top:1px solid var(--line);margin-top:70px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 28px 44px;font-size:12px;color:var(--dim)}
+footer nav{display:flex;gap:18px}footer a:hover{color:var(--fg)}
+#grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:screen}
+#leak{position:fixed;top:-30vh;right:-25vw;width:75vw;height:75vh;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(232,162,58,.10),rgba(232,162,58,0));animation:leak 14s ease-in-out infinite alternate}
+@keyframes leak{from{opacity:.6;transform:translate(0,0)}to{opacity:1;transform:translate(-4vw,4vh)}}
+main,footer{position:relative;z-index:2}
+#term{position:fixed;right:24px;bottom:24px;width:min(560px,calc(100vw - 32px));height:340px;background:#080B10;border:1px solid #2E3850;color:#D8D3C8;font:400 13px/1.7 var(--mono);z-index:60;display:none;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+#term.on{display:flex}
+#term .bar{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--dim);font-size:11px;letter-spacing:.08em}
+#term .out{flex:1;overflow:auto;padding:12px 14px;white-space:pre-wrap;word-break:break-word}
+#term .in{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+#term .in b{color:var(--amb);font-weight:400}
+#term input{flex:1;background:none;border:0;outline:0;color:#F2EEE3;font:inherit;caret-color:var(--amb)}
+#term .a{color:var(--amb)}#term .dim{color:var(--dim)}
+#sweep{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+#sweep i{position:absolute;top:0;bottom:0;width:40vw;left:-42vw;background:radial-gradient(closest-side,rgba(232,162,58,.2),rgba(232,162,58,0));animation:sw 1.1s linear forwards}
+@keyframes sw{to{left:110vw}}
+@media (max-width:820px){
+ .wrap{padding:0 20px}#clock{display:none}
+ .hero{padding:72px 0 56px}h1{font-size:54px}
+ .proj{grid-template-columns:1fr;gap:22px;padding:32px 0}
+ .name{font-size:34px}html[data-lang=ko] .name{font-size:28px}
+ .about{grid-template-columns:1fr;gap:20px}#cat{width:90px;height:95px}
+ footer .wrap{padding:26px 20px 40px}
+ #term{right:8px;left:8px;bottom:8px;width:auto;height:60vh}
+}
+@media (prefers-reduced-motion:reduce){#leak,.night .lamp,.night .road,.cur,h1 i{animation:none}.ch,.imgs img{transition:none}}
+</style>
 </head>
 <body>
-<header class="sticky-bar sticky z-40 border-b border-border bg-background/90 backdrop-blur">
-  <div class="wrap flex h-14 items-center justify-between gap-3">
-    <a href="./" class="flex min-w-0 items-center gap-2.5 no-underline">
-      <img src="icon.png" alt="" width="28" height="28" class="pix h-7 w-7 rounded-sm">
-      <span class="truncate font-pixel text-[16px]">Gatinho Reguila</span>
-    </a>
-    <div class="flex items-center gap-2">
-      <nav class="hidden items-center gap-1 text-sm lg:flex" aria-label="sections">
-        <a href="#work" class="navlink"><span class="en">Work</span><span class="ko">작업</span><span class="pt">Projetos</span></a>
-        <a href="#about" class="navlink"><span class="en">About</span><span class="ko">소개</span><span class="pt">Sobre</span></a>
-        <a href="#contact" class="navlink"><span class="en">Contact</span><span class="ko">연락</span><span class="pt">Contacto</span></a>
-      </nav>
-      <nav class="lang inline-flex h-11 items-center rounded-md bg-secondary p-1 text-[13px]" aria-label="language">
-        <button type="button" data-lang="en" aria-pressed="true" class="seg">EN</button>
-        <button type="button" data-lang="ko" aria-pressed="false" class="seg">한국어</button>
-        <button type="button" data-lang="pt" aria-pressed="false" class="seg">PT</button>
-      </nav>
+<header><div class="wrap">
+  <a class="mark" href="./"><img src="icon.png" alt="" width="18" height="18">gatinho-reguila</a>
+  <div class="right">
+    <span id="clock">PORTO --:--</span>
+    <nav class="lang" aria-label="language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </nav>
+    <button type="button" class="tbtn" id="topen" aria-label="terminal">&gt;_</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section class="hero" id="hero">
+  <div class="p"><b>~</b> whoami</div>
+  <h1 class="scatter">Gatinho<br>Reguila<i>_</i></h1>
+</section>
+
+<section class="blk">
+  <div class="p"><b>~</b> ls ./projects</div>
+  <div style="margin-top:18px">
+    <article class="proj">
+      <div>
+        <div class="idx">01</div>
+        <h2 class="name">EJECT</h2>
+        <p class="desc"><span class="en">Film camera.</span><span class="ko">필름 카메라.</span><span class="pt">Câmara de filme.</span></p>
+        <div class="tags"><span class="on">● ANDROID</span><span>○ IPHONE <span class="en">SOON</span><span class="ko">곧</span><span class="pt">EM BREVE</span></span></div>
+        <div class="links"><a class="main" href="https://play.google.com/store/apps/details?id=com.gatinhoreguila.eject" rel="noopener">Google Play ↗</a><a href="eject/">open ./eject →</a></div>
+      </div>
+      <a class="imgs" href="eject/" aria-label="EJECT"><img src="img/eject-b/05.jpg" alt="" width="720" height="900" loading="lazy"><img src="img/eject-2.jpg" alt="" width="480" height="600" loading="lazy"><img src="img/eject-4.jpg" alt="" width="480" height="600" loading="lazy"></a>
+    </article>
+
+    <article class="proj">
+      <div>
+        <div class="idx">02</div>
+        <h2 class="name"><span class="en">Owl Tower</span><span class="ko">부엉 무림탑</span><span class="pt">Owl Tower</span></h2>
+        <p class="desc"><span class="en">Stock market trivia.</span><span class="ko">주식·경제 퀴즈.</span><span class="pt">Quiz de bolsa.</span></p>
+        <div class="tags"><span class="on">● ANDROID</span><span>○ IPHONE <span class="en">SOON</span><span class="ko">곧</span><span class="pt">EM BREVE</span></span></div>
+        <div class="links"><a class="main" href="https://play.google.com/store/apps/details?id=com.gatinhoreguila.owltower" rel="noopener">Google Play ↗</a><a href="owl-tower/">open ./owl-tower →</a></div>
+      </div>
+      <div>
+        <a class="imgs owl l-en" href="owl-tower/" aria-label="Owl Tower"><img src="img/owl/en/01.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/owl/en/02.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/owl/en/03.jpg" alt="" width="540" height="960" loading="lazy"></a>
+        <a class="imgs owl l-ko" href="owl-tower/" aria-label="부엉 무림탑"><img src="img/owl/ko/01.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/owl/ko/02.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/owl/ko/03.jpg" alt="" width="540" height="960" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="proj secret">
+      <div>
+        <div class="idx">03</div>
+        <h2 class="name">0833</h2>
+        <p class="desc" aria-label="classified"><span class="redact" style="width:8ch"></span><span class="redact" style="width:5ch"></span><span class="redact" style="width:3ch"></span></p>
+        <div class="tags"><span>○ <span class="en">IN PROGRESS</span><span class="ko">작업 중</span><span class="pt">EM CURSO</span></span><span>[LOCKED]</span></div>
+      </div>
+      <div class="night" aria-hidden="true"><span class="lamp"></span><span class="lamp l2"></span><span class="road"></span><span class="road b"></span><span class="code">0833 · ░░:░░</span></div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <div class="idx">04</div>
+        <h2 class="name">Paparazzi Porto</h2>
+        <p class="desc"><span class="en">Travel snaps.</span><span class="ko">여행 스냅.</span><span class="pt">Fotografia de viagem.</span></p>
+        <div class="tags"><span class="on">● <span class="en">BOOKING</span><span class="ko">예약 중</span><span class="pt">RESERVAS</span></span></div>
+      </div>
+      <div class="imgs"><img src="img/eject-b/08.jpg" alt="" width="720" height="900" loading="lazy"><img src="img/eject-1.jpg" alt="" width="480" height="600" loading="lazy"><img src="img/eject-3.jpg" alt="" width="480" height="600" loading="lazy"></div>
+    </article>
+  </div>
+</section>
+
+<section class="blk" id="about">
+  <div class="p"><b>~</b> cat ./about</div>
+  <div class="about">
+    <canvas id="cat" width="18" height="19" aria-label="Ggobi"></canvas>
+    <div>
+      <p class="big"><span class="en">Named after two cats, Ggobi and Simba.</span><span class="ko">두 고양이, 꼬비와 심바의 이름에서.</span><span class="pt">Com o nome de dois gatos, o Ggobi e o Simba.</span></p>
+      <div class="contact"><a href="mailto:hello@gatinhoreguila.com">hello@gatinhoreguila.com</a><a href="https://www.instagram.com/jerrykook.does/" rel="noopener">instagram ↗</a></div>
     </div>
   </div>
-</header>
-
-<main id="top">
-  <section class="wrap py-12 sm:py-20">
-    <div class="grid gap-10 md:grid-cols-[1.15fr_1fr] md:items-center">
-      <div class="min-w-0">
-        <span class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-          <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
-          <span class="en">Independent studio · Porto, Portugal</span><span class="ko">독립 스튜디오 · 포르투갈 포르투</span><span class="pt">Estúdio independente · Porto, Portugal</span>
-        </span>
-        <h1 class="mt-5 font-pixel text-[2.6rem] font-bold leading-[1.05] sm:text-6xl"><span class="en">Small cat.<br>Big <em>mischief.</em></span><span class="ko">작은 고양이.<br>큰 <em>장난.</em></span><span class="pt">Gato pequeno.<br>Grande <em>travessura.</em></span></h1>
-        <p class="mt-5 max-w-[34rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
-          <span class="en">We make apps and games that are calm to use and a little bit cheeky. Film photo books from your camera roll, a farm that grows with your savings, a tower full of questions.</span>
-          <span class="ko">쓰기 편하고 조금은 장난스러운 앱과 게임을 만들어요. 카메라 롤로 만드는 필름 사진집, 모으는 만큼 자라는 농장, 문제로 가득한 탑.</span>
-          <span class="pt">Fazemos apps e jogos tranquilos de usar e um pouco atrevidos. Álbuns de filme a partir do rolo da câmara, uma quinta que cresce com as suas poupanças, uma torre cheia de perguntas.</span>
-        </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#work" class="btn-primary"><span class="en">See what we're making</span><span class="ko">만드는 것 보기</span><span class="pt">Ver o que estamos a fazer</span></a>
-          <a href="#about" class="btn-outline"><span class="en">Why a cat?</span><span class="ko">왜 고양이냐면</span><span class="pt">Porquê um gato?</span></a>
-        </div>
-      </div>
-      <div class="relative min-w-0">
-        <div class="azulejo aspect-square w-full max-w-[26rem] rounded-lg border border-border md:ml-auto"></div>
-        <div class="absolute inset-0 flex items-center justify-center md:justify-end md:pr-[4.5rem]">
-          <div class="rounded-lg border border-border bg-card p-6 shadow-sm">
-            <img class="pix" src="img/ggobi-sit.png" alt="Ggobi" width="126" height="133" style="image-rendering:pixelated;display:block">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="work" class="scroll-mt-16 border-t border-border bg-muted/50">
-    <div class="wrap py-14 sm:py-20">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="eyebrow"><span class="en">Work</span><span class="ko">작업</span><span class="pt">Projetos</span></p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl"><span class="en">Things on the workbench</span><span class="ko">작업대 위에 있는 것들</span><span class="pt">Em cima da mesa de trabalho</span></h2>
-        </div>
-        <div role="tablist" aria-label="Filter" class="inline-flex h-12 items-center rounded-md bg-secondary p-1 text-sm">
-          <button role="tab" data-f="all" aria-selected="true" class="tab"><span class="en">All</span><span class="ko">전체</span><span class="pt">Tudo</span></button>
-          <button role="tab" data-f="app" aria-selected="false" class="tab"><span class="en">Apps</span><span class="ko">앱</span><span class="pt">Apps</span></button>
-          <button role="tab" data-f="game" aria-selected="false" class="tab"><span class="en">Games</span><span class="ko">게임</span><span class="pt">Jogos</span></button>
-          <button role="tab" data-f="photo" aria-selected="false" class="tab"><span class="en">Photo</span><span class="ko">사진</span><span class="pt">Foto</span></button>
-        </div>
-      </div>
-
-      <div id="cards" class="mt-8 grid gap-4 sm:grid-cols-2">
-        <article data-k="app" class="card sm:col-span-2">
-          <div class="flex items-start justify-between gap-3">
-            <span class="ic ic-eject"><img src="eject/icon.png" alt="" width="44" height="44"></span>
-            <span class="badge-outline"><span class="en">Android first</span><span class="ko">안드로이드 먼저</span><span class="pt">Primeiro no Android</span></span>
-          </div>
-          <h3 class="mt-5 text-lg font-semibold">EJECT <span class="font-normal text-muted-foreground">Film Camera</span></h3>
-          <p class="mt-2 max-w-[40rem] text-sm leading-relaxed text-muted-foreground"><span class="en">The random film app for lazy people. Throw them all in, or tweak them one by one.</span><span class="ko">귀차니스트를 위한 랜덤 필름앱. 왕창 넣으면 알아서, 만지고 싶으면 한 장씩도 돼요.</span><span class="pt">A app de película ao acaso para preguiçosos. Atira-as todas, ou mexe uma a uma.</span></p>
-  <div class="en"><div class="strip mt-5" aria-label="EJECT"><img src="img/eject-s/en/01.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/02.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/03.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/04.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/05.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/06.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/07.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/08.jpg" alt="" width="540" height="960" loading="lazy"></div></div>
-  <div class="ko"><div class="strip mt-5" aria-label="EJECT"><img src="img/eject-s/ko/01.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/ko/02.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/ko/03.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/ko/04.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/ko/05.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/ko/06.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/ko/07.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/ko/08.jpg" alt="" width="540" height="960" loading="lazy"></div></div>
-  <div class="pt"><div class="strip mt-5" aria-label="EJECT"><img src="img/eject-s/en/01.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/02.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/03.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/04.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/05.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/06.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/07.jpg" alt="" width="540" height="960" loading="lazy"><img src="img/eject-s/en/08.jpg" alt="" width="540" height="960" loading="lazy"></div></div>
-          <div class="mt-4 flex flex-wrap items-center gap-2">
-            <span class="badge-live"><span class="en">Out on Android</span><span class="ko">안드로이드 출시</span><span class="pt">Já no Android</span></span>
-            <span class="badge-soft"><span class="en">iPhone soon</span><span class="ko">아이폰은 곧</span><span class="pt">iPhone em breve</span></span>
-          </div>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.gatinhoreguila.eject">Google Play</a>
-            <a class="btn-outline" href="eject/"><span class="en">More</span><span class="ko">자세히 보기</span><span class="pt">Saber mais</span></a>
-            <a class="btn-outline" href="eject/support/"><span class="en">Support</span><span class="ko">지원</span><span class="pt">Suporte</span></a>
-            <a class="btn-outline" href="eject/privacy/"><span class="en">Privacy</span><span class="ko">개인정보</span><span class="pt">Privacidade</span></a>
-          </div>
-        </article>
-
-        <article data-k="game" class="card">
-          <div class="flex items-start justify-between gap-3">
-            <span class="ic"><img data-ic="pig" alt=""></span>
-            <span class="badge-outline">iOS · Android</span>
-          </div>
-          <h3 class="mt-5 text-lg font-semibold">Gumdang Farm</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground"><span class="en">A quiet farm game for people who invest a little every month. Your animals grow with the habit of saving and the days you held on, not with the daily price.</span><span class="ko">매달 조금씩 투자하는 사람을 위한 조용한 농장 게임. 동물들은 그날그날 주가가 아니라, 꾸준히 모은 습관과 팔지 않고 버틴 날만큼 자라요.</span><span class="pt">Um jogo de quinta tranquilo para quem investe um pouco todos os meses. Os animais crescem com o hábito de poupar e os dias em que aguentou, não com o preço do dia.</span></p>
-          <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="badge-live"><span class="en">In development</span><span class="ko">개발 중</span><span class="pt">Em desenvolvimento</span></span></div>
-        </article>
-
-        <article data-k="game" class="card">
-          <div class="flex items-start justify-between gap-3">
-            <span class="ic ic-eject"><img src="owl-tower/icon.png" alt="" width="44" height="44"></span>
-            <span class="badge-outline"><span class="en">Android first</span><span class="ko">안드로이드 먼저</span><span class="pt">Primeiro no Android</span></span>
-          </div>
-          <h3 class="mt-5 text-lg font-semibold">Owl Tower <span class="font-normal text-muted-foreground">Stock Action Quiz</span></h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground"><span class="en">A pixel kung-fu quiz about stocks and money. One minute a round. Answer right and the master goes flying.</span><span class="ko">주식·돈 공부가 게임이 되는 도트 무협 퀴즈. 한 판 1분, 맞히면 사범님이 날아가요.</span><span class="pt">Um quiz de kung fu em pixel sobre ações e dinheiro. Um minuto por ronda. Acerta e o mestre sai a voar.</span></p>
-          <div class="mt-4 flex flex-wrap items-center gap-2"><span class="badge-live"><span class="en">Out on Android</span><span class="ko">안드로이드 출시</span><span class="pt">Já no Android</span></span><span class="badge-soft"><span class="en">iPhone in the works</span><span class="ko">아이폰 준비 중</span><span class="pt">iPhone a caminho</span></span></div>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.gatinhoreguila.owltower">Google Play</a>
-            <a class="btn-outline" href="owl-tower/"><span class="en">More</span><span class="ko">자세히 보기</span><span class="pt">Saber mais</span></a>
-            <a class="btn-outline" href="owl-tower/support/"><span class="en">Support</span><span class="ko">지원</span><span class="pt">Suporte</span></a>
-            <a class="btn-outline" href="owl-tower/privacy/"><span class="en">Privacy</span><span class="ko">개인정보</span><span class="pt">Privacidade</span></a>
-          </div>
-        </article>
-
-        <article data-k="photo" class="card sm:col-span-2">
-          <div class="flex items-start justify-between gap-3">
-            <span class="ic font-pixel text-lg font-bold text-foreground">P</span>
-            <span class="badge-outline">Porto</span>
-          </div>
-          <h3 class="mt-5 text-lg font-semibold">PAPARAZZI PORTO</h3>
-          <p class="mt-2 max-w-[40rem] text-sm leading-relaxed text-muted-foreground"><span class="en">Candid travel photography in Porto. No poses, no fixed course, just your trip as it happens, delivered with a film archive of the day.</span><span class="ko">포르투 여행 스냅. 포즈도 정해진 코스도 없이 여행을 있는 그대로 담고, 그날의 필름 아카이브와 함께 전해 드려요.</span><span class="pt">Fotografia de viagem espontânea no Porto. Sem poses nem percurso fixo, só a sua viagem como acontece, entregue com um arquivo em filme do dia.</span></p>
-          <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="badge-solid"><span class="en">Booking now</span><span class="ko">예약 받는 중</span><span class="pt">Reservas abertas</span></span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="scroll-mt-16 border-t border-border">
-    <div class="wrap grid gap-10 py-14 sm:py-20 md:grid-cols-[1fr_1.3fr]">
-      <div>
-        <p class="eyebrow"><span class="en">About</span><span class="ko">소개</span><span class="pt">Sobre</span></p>
-        <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl"><span class="en">Why a cat?</span><span class="ko">왜 고양이냐면</span><span class="pt">Porquê um gato?</span></h2>
-      </div>
-      <div class="min-w-0 space-y-5 text-base leading-relaxed text-muted-foreground">
-        <p><span class="en"><span class="font-medium text-foreground">Gatinho reguila</span> is Portuguese for a cheeky little kitten, the kind that knocks one thing off the table and looks at you like it was your idea. The studio is named after two of them, Ggobi and Simba. GRGS, the name on our game credits, is short for Gatinho Reguila Ggobi &amp; Simba.</span><span class="ko"><span class="font-medium text-foreground">Gatinho reguila</span>는 포르투갈어로 말썽꾸러기 아기 고양이예요. 탁자 위 물건 하나를 툭 떨어뜨리고는 네가 시킨 거 아니냐는 얼굴로 쳐다보는 고양이요. 스튜디오 이름은 꼬비와 심바, 두 고양이에게서 왔어요. 게임 크레딧에 적힌 GRGS는 Gatinho Reguila Ggobi &amp; Simba의 줄임말이에요.</span><span class="pt"><span class="font-medium text-foreground">Gatinho reguila</span> é aquele gatinho atrevido que deita uma coisa da mesa abaixo e olha para si como se a ideia tivesse sido sua. O estúdio tem o nome de dois deles, o Ggobi e o Simba. GRGS, o nome nos créditos dos jogos, é Gatinho Reguila Ggobi &amp; Simba.</span></p>
-        <p><span class="en">We're a one-person company in Porto run by a photographer, so most of what we make starts with an eye for pictures and ends with a joke somewhere in it.</span><span class="ko">사진가가 꾸리는 포르투의 1인 회사라서, 만드는 것 대부분이 사진 보는 눈에서 시작해 어딘가에 농담 하나를 품고 끝나요.</span><span class="pt">Somos uma empresa de uma pessoa no Porto, gerida por um fotógrafo, por isso quase tudo o que fazemos começa com olho para a imagem e acaba com uma piada algures.</span></p>
-        <div class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border text-sm">
-          <div class="bg-card p-4"><p class="text-xs text-muted-foreground"><span class="en">Based in</span><span class="ko">거점</span><span class="pt">Sede</span></p><p class="mt-1 font-medium text-foreground">Porto, Portugal</p></div>
-          <div class="bg-card p-4"><p class="text-xs text-muted-foreground"><span class="en">Studio label</span><span class="ko">스튜디오 이름</span><span class="pt">Selo do estúdio</span></p><p class="mt-1 font-mono font-medium text-foreground">GRGS</p></div>
-          <div class="bg-card p-4"><p class="text-xs text-muted-foreground"><span class="en">Makes</span><span class="ko">만드는 것</span><span class="pt">Faz</span></p><p class="mt-1 font-medium text-foreground"><span class="en">Apps, games, photos</span><span class="ko">앱·게임·사진</span><span class="pt">Apps, jogos, fotos</span></p></div>
-          <div class="bg-card p-4"><p class="text-xs text-muted-foreground"><span class="en">Platforms</span><span class="ko">플랫폼</span><span class="pt">Plataformas</span></p><p class="mt-1 font-medium text-foreground">iPhone · Android</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="scroll-mt-16 border-t border-border bg-muted/50">
-    <div class="wrap py-14 sm:py-20">
-      <div class="grid gap-6 rounded-lg border border-border bg-card p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
-        <div class="min-w-0">
-          <h2 class="text-2xl font-semibold tracking-tight"><span class="en">Say olá</span><span class="ko">Olá, 연락 주세요</span><span class="pt">Diga olá</span></h2>
-          <p class="mt-2 text-sm text-muted-foreground"><span class="en">Press, partnerships, bugs, or just a cat photo. Every message gets a reply.</span><span class="ko">취재, 제휴, 버그 제보, 고양이 사진도 좋아요. 모든 메시지에 답장해요.</span><span class="pt">Imprensa, parcerias, erros, ou só uma foto de gato. Respondemos a todas as mensagens.</span></p>
-          <a id="mail" href="mailto:hello@gatinhoreguila.com" class="mt-4 block break-all font-mono text-base no-underline sm:text-lg">hello@gatinhoreguila.com</a>
-        </div>
-        <div><button id="copy" type="button" class="btn-primary"><span class="en">Copy email</span><span class="ko">메일 복사</span><span class="pt">Copiar email</span></button></div>
-      </div>
-    </div>
-  </section>
+  <div class="p" style="margin-top:48px"><b>~</b><span class="cur"></span></div>
+</section>
 </main>
 
-<footer class="border-t border-border">
-  <div class="wrap flex flex-col gap-3 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-    <div class="flex items-center gap-2">
-      <img src="icon.png" alt="" width="16" height="16" class="pix h-4 w-4">
-      <span>GATINHO REGUILA, UNIPESSOAL, LDA · Porto, Portugal</span>
-    </div>
-    <div class="flex flex-wrap items-center gap-x-4">
-      <a class="flink" href="privacy/"><span class="en">Privacy</span><span class="ko">개인정보</span><span class="pt">Privacidade</span></a>
-      <a class="flink" href="support/"><span class="en">Support</span><span class="ko">지원</span><span class="pt">Suporte</span></a>
-      <a class="flink" href="legal/">Legal</a>
-      <span class="font-mono">© 2026 GRGS</span>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <span>Gatinho Reguila, Unipessoal, Lda</span>
+  <nav><a href="privacy/"><span class="en">privacy</span><span class="ko">개인정보</span><span class="pt">privacidade</span></a><a href="support/"><span class="en">support</span><span class="ko">지원</span><span class="pt">suporte</span></a><a href="legal/">legal</a></nav>
+</div></footer>
+
+<div id="leak" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="sweep" aria-hidden="true"></div>
+
+<div id="term" role="dialog" aria-label="terminal">
+  <div class="bar"><span>gatinho-reguila</span><button type="button" id="tclose" aria-label="close">esc</button></div>
+  <div class="out" id="tout"></div>
+  <label class="in"><b>~</b><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command"></label>
+</div>
+
 <script>
-const ICON={"film":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAgUlEQVR42mNkgAIbE73/DDjAkTOXGBkYGBhYYAqjIoIY8ID/R85cYmRiIAEw4rMeHbAwMDAwvPnwhYGBgYHhzLnTGApMjEwZGBgYGEQEeBhIcgYLusCLjGQ4W2LGXBQ5ykxGN406JsN8jlexiAAPcZGCnDawRfmyFetQ0wayBD4AAL0EH9z0A4DOAAAAAElFTkSuQmCC","pig":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAA5klEQVR42pWSPQrCQBCFv1VBLD2AYCOBHCA3SRMtUqSyEayEFMsWgmCtVQoFtRE7S0/gAQJiI4iNF5AUshaSJUZR86o3O/9vFgrAsx3t2Y5OOUClSLJ0fRp2C1SopevDGi2yAd8KRHL49hao8DmBZzs6kkNqVhOA2+H0Eri4V4EEgOZAchop4xNp508dsgU65cTYyeVqeAlgFe9FoMIiejLeLJ8TZFf4F4EKmQQ9Cl0hj3q/LcwKAOf4+FdiPk7k7/wLaj1jFe/Fi4gAabKlusZpqa7I29L1Ocip+TNGg/luyyf+y/cAJeFR3SaEX5YAAAAASUVORK5CYII=","owl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAPCAYAAADUFP50AAAA2UlEQVR42qWSoQ7CMBCGv5EpHmFBE1ISgi5mwWKmkBPIGXgVHIIgFhQKg10wTBMIE2AQBIVEUwQUxljJEn7Tu+/uvza5wr+SwlFSOKpovZQuem6TPLMUjvLc5gezs03PBpXDvo16oj9cAOADYb/ziJ8MgAdTcXK2StlJjWqLIuzjqeXtgc1+BUAgjwDcUsxoHI0HrziQ38xo7Pb8V3zRrPauzyYhuesAaJ92FGE2QJycLb2CKHWrVlSpM5uEzJdr3YuVXfSv36VNubpOhbpOhTLlRlP6NLG/dAfEQFd2T4hCmQAAAABJRU5ErkJggg=="};
-const root=document.documentElement;
-function setLang(l){ root.setAttribute('data-lang',l); root.lang=l==='pt'?'pt-PT':l; document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l))); try{localStorage.setItem('grgs.lang',l);}catch(e){} }
+const root=document.documentElement, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setLang(l){root.setAttribute('data-lang',l);root.lang=l==='pt'?'pt-PT':l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));try{localStorage.setItem('grgs.lang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-try{ const s=localStorage.getItem('grgs.lang'); if(s==='ko'||s==='pt') setLang(s); }catch(e){}
-document.querySelectorAll('[data-ic]').forEach(im=>{ im.onload=()=>{ im.style.width=(im.naturalWidth*2)+'px'; }; im.src=ICON[im.dataset.ic]; });
-// 큰 도트 고양이
-(function(){ const m=["..#.......#.",".###.....###",".#o#######o#",".##########.","###.##..##.#","###.##..##.#","############","#####vv#####",".##########.","..########..","..##....##..","..##....##.."];
-  document.querySelectorAll('[data-pixcat]').forEach(el=>{ const n=+el.dataset.pixcat; let h='<svg width="'+n+'" height="'+n+'" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">';
-    for(let y=0;y<12;y++)for(let x=0;x<12;x++){ const c=m[y][x]; if(c==='#')h+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="currentColor"/>'; else if(c==='o'||c==='v')h+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="currentColor" opacity=".45"/>'; }
-    el.innerHTML=h+'</svg>'; }); })();
-// 작업 탭 필터
-const tabs=document.querySelectorAll('.tab'), cards=document.querySelectorAll('#cards article');
-function filt(f){ tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.f===f))); cards.forEach(c=>{ c.hidden=!(f==='all'||c.dataset.k===f); }); }
-tabs.forEach(t=>t.addEventListener('click',()=>filt(t.dataset.f)));
-// 메일 복사
-const copyBtn=document.getElementById('copy'), mail=document.getElementById('mail');
-copyBtn.addEventListener('click',()=>{ const orig=copyBtn.innerHTML; const done=()=>{ copyBtn.textContent=({ko:'복사했어요',pt:'Copiado'})[root.getAttribute('data-lang')]||'Copied'; setTimeout(()=>{copyBtn.innerHTML=orig;},1600); };
-  const fb=()=>{ const r=document.createRange(); r.selectNodeContents(mail); const s=getSelection(); s.removeAllRanges(); s.addRange(r); };
-  try{ navigator.clipboard.writeText(mail.textContent).then(done,fb); }catch(e){ fb(); } });
+
+// 포르투 시각
+(function(){const c=document.getElementById('clock');const f=()=>{try{c.textContent='PORTO '+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit'})}catch(e){}};f();setInterval(f,20000)})();
+
+// 글자 흩어짐
+const chars=[];
+document.querySelectorAll('.scatter').forEach(h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{if(n.parentNode.tagName==='I')return;const f=document.createDocumentFragment();for(const c of n.textContent){if(c===' '){f.append(' ');continue}const s=document.createElement('span');s.className='ch';s.textContent=c;f.append(s);chars.push(s)}n.replaceWith(f)})});
+let rects=[];
+function cacheChars(){rects=chars.map(s=>{const r=s.getBoundingClientRect();return{s,x:r.left+r.width/2+scrollX,y:r.top+r.height/2+scrollY}})}
+if(!calm&&matchMedia('(pointer:fine)').matches){
+ addEventListener('load',cacheChars);addEventListener('resize',cacheChars);document.fonts&&document.fonts.ready.then(cacheChars);
+ const hero=document.getElementById('hero');let mx=0,my=0,qd=false;
+ hero.addEventListener('pointermove',e=>{mx=e.pageX;my=e.pageY;if(!qd){qd=true;requestAnimationFrame(()=>{qd=false;for(const r of rects){const dx=r.x-mx,dy=r.y-my,d=Math.hypot(dx,dy)||1,R=140;
+  if(d<R){const k=(R-d)/R;r.s.style.transform=`translate(${dx/d*k*24}px,${dy/d*k*24}px) rotate(${dx/d*k*12}deg)`}else if(r.s.style.transform)r.s.style.transform=''}})}});
+ hero.addEventListener('pointerleave',()=>rects.forEach(r=>r.s.style.transform=''));
+}
+
+// 필름 결
+(function(){const c=document.createElement('canvas'),x=c.getContext('2d'),N=180;c.width=c.height=N;const d=x.createImageData(N,N);
+ for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);
+ const g=document.getElementById('grain');g.style.backgroundImage=`url(${c.toDataURL()})`;
+ if(calm)return;let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;g.style.transform=`translate(${(Math.random()*8-4)|0}%,${(Math.random()*8-4)|0}%)`})},{passive:true})})();
+
+// 스크롤 따라 그려지는 꼬비
+(function(){const cv=document.getElementById('cat'),cx=cv.getContext('2d'),im=new Image();const px=[];
+ im.onload=()=>{const t=document.createElement('canvas');t.width=18;t.height=19;const tx=t.getContext('2d');tx.drawImage(im,0,0);const d=tx.getImageData(0,0,18,19).data;
+  for(let y=0;y<19;y++)for(let x=0;x<18;x++){const i=(y*18+x)*4;if(d[i+3]>10)px.push([x,y,`rgba(${d[i]},${d[i+1]},${d[i+2]},${d[i+3]/255})`])}draw()};
+ im.src='img/ggobi-sit.png';
+ function draw(){const r=cv.getBoundingClientRect(),h=innerHeight;const p=calm?1:Math.min(1,Math.max(0,(h-r.top)/(h*.6)));
+  const n=Math.round(px.length*p);cx.clearRect(0,0,18,19);for(let i=0;i<n;i++){const[a,b,c]=px[i];cx.fillStyle=c;cx.fillRect(a,b,1,1)}}
+ addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});addEventListener('resize',draw)})();
+
+function sweep(){if(calm)return;const box=document.getElementById('sweep');[0,.5,1].forEach(d=>{const l=document.createElement('i');l.style.animationDelay=d+'s';box.append(l);setTimeout(()=>l.remove(),2400)})}
+
+// 숨은 터미널
+const T=document.getElementById('term'),out=document.getElementById('tout'),inp=document.getElementById('tin');
+function line(t,c){const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=out.scrollHeight;return d}
+function type(t,c){return new Promise(r=>{const d=line('',c);let i=0;(function f(){d.textContent=t.slice(0,++i);out.scrollTop=out.scrollHeight;i<t.length?setTimeout(f,calm?0:16):r()})()})}
+let opened=false;
+function openT(){T.classList.add('on');inp.focus({preventScroll:true});if(!opened){opened=true;type('gatinho-reguila','a').then(()=>type("type 'help'.",'dim'))}}
+function closeT(){T.classList.remove('on')}
+document.getElementById('topen').onclick=()=>T.classList.contains('on')?closeT():openT();
+document.getElementById('tclose').onclick=closeT;
+const C={
+ help:()=>['ls        projects','open <n>  eject · owl-tower','about','mail','insta','lang <x>  en · ko · pt','clear','exit'].join('\n'),
+ ls:()=>'eject/\nowl-tower/\n0833/        [locked]\npaparazzi-porto/',
+ about:()=>'Ggobi and Simba.',
+ whoami:()=>'a visitor. welcome.',
+ mail:()=>{location.href='mailto:hello@gatinhoreguila.com';return 'hello@gatinhoreguila.com'},
+ insta:()=>{open('https://www.instagram.com/jerrykook.does/','_blank','noopener');return 'opening instagram ...'},
+ cat:()=>' /\\_/\\\n( o.o )\n > ^ <   asleep in the sun.',
+ sudo:()=>'nice try.',
+ date:()=>new Date().toString(),
+ clear:()=>{out.textContent='';return null},
+ exit:()=>{closeT();return null},
+ '0833':async()=>{sweep();await type('> ignition ........','dim');await type('ACCESS DENIED','a');await type('come back after midnight.','dim');return null},
+};
+C.open=a=>{const m={eject:'eject/','owl-tower':'owl-tower/',owl:'owl-tower/'};if(a==='0833')return C['0833']();if(m[a]){location.href=m[a];return 'opening '+a+' ...'}return 'open: '+(a||'?')+': not found'};
+C.lang=a=>{if(['en','ko','pt'].includes(a)){setLang(a);return 'ok'}return 'lang: en · ko · pt'};
+inp.addEventListener('keydown',async e=>{if(e.key==='Escape')return closeT();if(e.key!=='Enter')return;const v=inp.value.trim();inp.value='';if(!v)return;line('~ '+v);
+ const[c,...a]=v.toLowerCase().split(/\s+/);const f=C[c]||(c==='eject'||c==='owl-tower'?()=>C.open(c):null);
+ if(!f){line(c+': command not found','dim');return}const r=await f(a.join(' '));if(r)await type(r)});
+let buf='';
+addEventListener('keydown',e=>{if(e.target===inp||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='/'||e.key==='`'){e.preventDefault();openT();return}if(e.key==='Escape')closeT();
+ buf=(buf+e.key).slice(-4);if(buf==='0833'){e.preventDefault();buf='';opened=true;openT();line('~ 0833');C['0833']()}});
+document.querySelector('.secret .night').addEventListener('click',()=>{opened=true;openT();line('~ open 0833');C['0833']()});
+
+try{const s=localStorage.getItem('grgs.lang');if(s==='ko'||s==='pt')setLang(s)}catch(e){}
 </script>
 </body>
 </html>
