@@ -306,6 +306,13 @@ footer small{display:block;font-size:13px;opacity:.75}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}
   .btn{transition:none}.btn-play .btn-shine{animation:none;display:none}
   .shot button::after{transition:none;display:none}}
+
+.updates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 4px}
+.upd{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(61,23,16,.92),rgba(29,11,10,.94));padding:16px 18px;text-align:left}
+.upd b{display:block;color:var(--gold2);font-size:17px;margin-bottom:6px}
+.upd span{color:var(--muted);font-size:14.5px;line-height:1.55}
+.upd .tag2{display:inline-block;font-size:11px;letter-spacing:.14em;color:#2b100d;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:999px;padding:2px 9px;margin-bottom:9px;font-weight:700}
+@media(max-width:760px){.updates{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -328,11 +335,11 @@ footer small{display:block;font-size:13px;opacity:.75}
         <p class="swords" aria-hidden="true">⚔ ◆ ⚔</p>
         <p class="tag" data-en="Not pieces. Armies.">말이 아니라, 병사 대군이 싸웁니다.</p>
         <p class="sub" data-en="Go, chess and janggi in one game. Every move sends soldiers charging in with swords, and captured ones split and fall, like a real war game.">앱 하나로 바둑·체스·장기. 착수 한 번에 병사들이 달려가 칼을 휘두르고,
-          따낸 병사는 쪼개지며 쓰러지는 전쟁 게임 같은 전투를 즐기세요.</p>
+          따낸 병사는 쪼개지며 쓰러지는 전쟁 게임 같은 전투를 즐기세요. 넓은 화면에서는 판 옆에 형세가, 온라인에서는 채팅과 재대결이 함께해요.</p>
         <div class="cta-row">
           <button class="btn btn-play" data-play type="button">
             <span class="btn-medal"><img src="img/d72ddef9.webp" alt=""></span>
-            <span class="btn-label" data-en="Play now&lt;small&gt;Go · Chess · Janggi&lt;/small&gt;">지금 플레이<small>바둑 · 체스 · 장기 출정</small></span>
+            <span class="btn-label" data-en="Play free on itch&lt;small&gt;In your browser, no install&lt;/small&gt;">itch에서 무료 플레이<small>설치 없이 브라우저에서 바로</small></span>
             <span class="btn-badge" aria-hidden="true">⚔</span>
             <span class="btn-shine" aria-hidden="true"></span>
           </button>
@@ -351,6 +358,11 @@ footer small{display:block;font-size:13px;opacity:.75}
       <div class="stat"><b data-en="100">100종</b><span data-en="generals">장군 포트레이트</span></div>
     </div>
   </div>
+    <div class="wrap"><div class="updates" aria-label="최근 개선">
+      <div class="upd"><span class="tag2" data-en="NEW">새 소식</span><b data-en="Widescreen desktop">데스크톱 가로 화면</b><span data-en="Two-column home, bigger game buttons, and evaluation beside the board on wide screens.">홈은 좌우 두 열, 게임 버튼은 크게, 대국에서는 판 옆에 상대 정보와 형세가 함께 보여요.</span></div>
+      <div class="upd"><span class="tag2" data-en="ONLINE">온라인</span><b data-en="Chat, results, rematch">채팅 · 결과 · 재대결</b><span data-en="Online matches now flow into results and rematch offers without breaking stride.">온라인 대국이 끝나면 결과와 재대결 제안이 바로 이어져 한 판 더 두기 편해졌어요.</span></div>
+      <div class="upd"><span class="tag2" data-en="COMBAT">타격감</span><b data-en="Hits that land">손맛 있는 격파</b><span data-en="Blade trails, shockwaves, combo captures and check banners sharpen every capture.">칼날 궤적·충격파·연속 격파 칩과 체크 배너로 따내는 순간이 더 또렷해졌어요.</span></div>
+    </div></div>
 </section>
 
 <main class="wrap">
@@ -440,7 +452,7 @@ footer small{display:block;font-size:13px;opacity:.75}
       <p data-en="A game of Go, a game of chess, a game of janggi, and today&#x27;s puzzle. Your knights are waiting.">바둑 한 판, 체스 한 판, 장기 한 판. 오늘의 문제까지 — 전장의 기사들이 기다립니다.</p>
       <button class="btn btn-play" data-play type="button">
         <span class="btn-medal"><img src="img/d72ddef9.webp" alt="" loading="lazy"></span>
-        <span class="btn-label" data-en="Play now&lt;small&gt;To the battlefield&lt;/small&gt;">지금 플레이<small>전장으로 출정</small></span>
+        <span class="btn-label" data-en="Play free on itch&lt;small&gt;Straight to the battlefield&lt;/small&gt;">itch에서 무료 플레이<small>설치 없이 바로 출정</small></span>
         <span class="btn-medal side"><img src="img/02f74d35.webp" alt="" loading="lazy"></span>
         <span class="btn-badge" aria-hidden="true">⚔</span>
         <span class="btn-shine" aria-hidden="true"></span>
