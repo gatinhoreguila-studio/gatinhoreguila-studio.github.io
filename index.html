@@ -132,6 +132,25 @@ main,footer{position:relative;z-index:2}
  footer .wrap{padding:26px 20px 40px}
  #term{right:8px;left:8px;bottom:8px;width:auto;height:60vh}
 }
+
+/* Sell or Hold? — gatsby gold */
+.proj.gatsby{position:relative;padding:44px 28px;margin:8px -28px;border:1px solid rgba(232,182,76,.55);background:radial-gradient(60% 90% at 88% 0%,rgba(232,182,76,.16),transparent 60%),linear-gradient(180deg,rgba(29,22,8,.65),rgba(13,11,6,.25))}
+.proj.gatsby::before,.proj.gatsby::after{content:"";position:absolute;width:22px;height:22px;border-color:#e8b64c;border-style:solid;pointer-events:none}
+.proj.gatsby::before{top:8px;left:8px;border-width:2px 0 0 2px}
+.proj.gatsby::after{bottom:8px;right:8px;border-width:0 2px 2px 0}
+.proj.gatsby .idx{color:#e8b64c;letter-spacing:.22em}
+.proj.gatsby .name{background:linear-gradient(180deg,#fff6d8,#f9e29a 45%,#e8b64c 72%,#9a6414);-webkit-background-clip:text;background-clip:text;color:transparent}
+.proj.gatsby .desc{color:#d8c49a}
+.proj.gatsby .tags .on{color:#e8b64c}
+.proj.gatsby .links a{border-color:rgba(232,182,76,.45);color:#f9e29a}
+.proj.gatsby .links a:hover{border-color:#e8b64c;color:#fff6d8}
+.proj.gatsby .links a.main{background:linear-gradient(180deg,#f9e29a,#e8b64c);border-color:#e8b64c;color:#241a05;font-weight:700}
+.proj.gatsby .links a.main:hover{color:#241a05;filter:brightness(1.07)}
+.imgs.gatsby{grid-template-columns:1fr 1fr;max-width:520px}
+.imgs.gatsby img{border:1px solid rgba(232,182,76,.5);filter:none}
+.imgs.gatsby img:first-child{grid-column:1/-1;aspect-ratio:630/500}
+.imgs.gatsby img:not(:first-child){aspect-ratio:2/1}
+@media (max-width:820px){.proj.gatsby{margin:8px -20px;padding:34px 20px}}
 @media (prefers-reduced-motion:reduce){#leak,.night .lamp,.night .road,.night img.slit,.cur,h1 i{animation:none}.ch,.imgs img{transition:none}}
 </style>
 </head>
@@ -209,15 +228,15 @@ main,footer{position:relative;z-index:2}
     </article>
 
 
-    <article class="proj">
+    <article class="proj gatsby">
       <div>
-        <div class="idx">05</div>
+        <div class="idx">05 ◆ SELL OR HOLD?</div>
         <h2 class="name"><span class="en">Sell or Hold?</span><span class="ko">팔아? 말아?</span><span class="pt">Sell or Hold?</span></h2>
-        <p class="desc"><span class="en">A black-comedy life in the market.</span><span class="ko">차트 앞에서 결혼하고 대출받고 은퇴하는 인생 블랙코미디.</span><span class="pt">Uma comédia negra de vida no mercado.</span></p>
-        <div class="tags"><span class="on">● WEB</span></div>
+        <p class="desc"><span class="en">A black-comedy life in the market. Start at 20, trade, marry, borrow, retire.</span><span class="ko">차트 앞에서 결혼하고 대출받고 은퇴하는 인생 블랙코미디. 스무 살, 전 재산 100만원으로 시작.</span><span class="pt">Uma comédia negra de vida no mercado. Começa aos 20, negoceia, casa, pede emprestado, reforma-te.</span></p>
+        <div class="tags"><span class="on">● WEB</span><span class="on">● 9 LANGUAGES</span><span>○ ANDROID <span class="en">SOON</span><span class="ko">곧</span><span class="pt">EM BREVE</span></span></div>
         <div class="links"><a class="main" href="sell-or-hold/play/">play on web →</a><a href="https://gatinhoreguila.itch.io/sell-or-hold" rel="noopener">play on itch.io →</a><a href="sell-or-hold/">open ./sell-or-hold →</a></div>
       </div>
-      <a class="imgs" href="sell-or-hold/" aria-label="Sell or Hold?"><img src="sell-or-hold/cover.svg" alt="" width="720" height="571" loading="lazy"></a>
+      <a class="imgs gatsby" href="sell-or-hold/" aria-label="Sell or Hold?"><img src="sell-or-hold/cover.svg" alt="" width="630" height="500" loading="lazy"><img src="sell-or-hold/art-yearend.svg" alt="" width="1280" height="640" loading="lazy"><img src="sell-or-hold/art-recap.svg" alt="" width="1280" height="640" loading="lazy"></a>
     </article>
 
     <article class="proj secret">
